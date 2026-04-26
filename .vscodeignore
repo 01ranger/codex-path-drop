@@ -1,6 +1,7 @@
 .vscode/**
 .github/**
 docs/**
+assets/*.svg
 src/**
 node_modules/**
 tsconfig.json

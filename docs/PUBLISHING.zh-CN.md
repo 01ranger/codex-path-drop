@@ -38,7 +38,7 @@ npm run package:vsix
 本地安装测试：
 
 ```bash
-code --install-extension codex-path-drop-0.0.7.vsix --force
+code --install-extension codex-path-drop-0.0.8.vsix --force
 ```
 
 Reload VS Code 后测试：
@@ -54,7 +54,7 @@ Reload VS Code 后测试：
 3. 创建 tag：
 
 ```bash
-git tag v0.0.7
+git tag v0.0.8
 git push origin main --tags
 ```
 

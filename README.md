@@ -2,6 +2,10 @@
 
 [简体中文](README.zh-CN.md)
 
+<p align="center">
+  <img src="assets/icon.png" alt="Codex Path Drop icon" width="96" height="96">
+</p>
+
 Codex Path Drop is a VS Code extension for sending local image file paths to the active Codex CLI terminal session.
 
 It is built for workflows where you want Codex to see a path such as:
@@ -31,7 +35,7 @@ git clone https://github.com/hanliang/codex-path-drop.git
 cd codex-path-drop
 npm ci
 npm run package:vsix
-code --install-extension codex-path-drop-0.0.7.vsix --force
+code --install-extension codex-path-drop-0.0.8.vsix --force
 ```
 
 If the `code` command is not available on macOS, run **Shell Command: Install 'code' command in PATH** from the VS Code command palette.

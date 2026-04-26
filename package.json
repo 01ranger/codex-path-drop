@@ -2,9 +2,10 @@
   "name": "codex-path-drop",
   "displayName": "Codex Path Drop",
   "description": "Drop image files into a VS Code side view to send their local paths to the active terminal.",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "publisher": "hanliang",
   "license": "MIT",
+  "icon": "assets/icon.png",
   "author": {
     "name": "hanliang"
   },

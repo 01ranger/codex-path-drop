@@ -38,7 +38,7 @@ npm run package:vsix
 Install it locally:
 
 ```bash
-code --install-extension codex-path-drop-0.0.7.vsix --force
+code --install-extension codex-path-drop-0.0.8.vsix --force
 ```
 
 Reload VS Code and test:
@@ -54,7 +54,7 @@ Reload VS Code and test:
 3. Create a tag:
 
 ```bash
-git tag v0.0.7
+git tag v0.0.8
 git push origin main --tags
 ```
 

@@ -2,6 +2,11 @@
 
 All notable changes to Codex Path Drop are documented here.
 
+## 0.0.8
+
+- Added a project icon for GitHub and VS Code Marketplace.
+- Declared the Marketplace icon in `package.json`.
+
 ## 0.0.7
 
 - Added the **Add to Codex** Explorer context menu action.
@@ -24,6 +29,11 @@ All notable changes to Codex Path Drop are documented here.
 - Added configurable path formatting.
 
 ## 中文变更记录
+
+### 0.0.8
+
+- 新增用于 GitHub 和 VS Code Marketplace 的项目图标。
+- 在 `package.json` 中声明 Marketplace 图标。
 
 ### 0.0.7
 
