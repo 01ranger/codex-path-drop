@@ -16,7 +16,7 @@
 当前默认假设仓库是：
 
 ```text
-https://github.com/hanliang/codex-path-drop
+https://github.com/01ranger/codex-path-drop
 ```
 
 ## 2. 运行校验

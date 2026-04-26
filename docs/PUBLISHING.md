@@ -16,7 +16,7 @@ Update `package.json` before publishing if needed:
 The current defaults assume:
 
 ```text
-https://github.com/hanliang/codex-path-drop
+https://github.com/01ranger/codex-path-drop
 ```
 
 ## 2. Run Validation

@@ -31,7 +31,7 @@ instead of receiving the image as an uploaded attachment.
 ## Install From Source
 
 ```bash
-git clone https://github.com/hanliang/codex-path-drop.git
+git clone https://github.com/01ranger/codex-path-drop.git
 cd codex-path-drop
 npm ci
 npm run package:vsix

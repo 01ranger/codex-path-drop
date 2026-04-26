@@ -31,7 +31,7 @@ Codex Path Drop 是一个 VS Code 扩展，用来把本地图片文件路径发�
 ## 从源码安装
 
 ```bash
-git clone https://github.com/hanliang/codex-path-drop.git
+git clone https://github.com/01ranger/codex-path-drop.git
 cd codex-path-drop
 npm ci
 npm run package:vsix
