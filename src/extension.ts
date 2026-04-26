@@ -57,6 +57,13 @@ export function activate(context: vscode.ExtensionContext) {
       showCollapseAll: false,
       canSelectMany: true
     }),
+    vscode.commands.registerCommand('codexPathDrop.addToCodex', async (uri?: vscode.Uri, selectedUris?: vscode.Uri[]) => {
+      const result = await sendUrisToTerminal(getCommandUris(uri, selectedUris));
+      showSendResult(result);
+      if (result.status === 'sent') {
+        treeProvider.refresh();
+      }
+    }),
     vscode.commands.registerCommand('codexPathDrop.sendPathToTerminal', async (uri?: vscode.Uri, selectedUris?: vscode.Uri[]) => {
       const result = await sendUrisToTerminal(getCommandUris(uri, selectedUris));
       showSendResult(result);

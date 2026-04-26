@@ -11,8 +11,11 @@ Codex Path Drop adds a VS Code Explorer side view for sending local image paths 
 
 Explorer fallback commands are available on supported image files:
 
+- **Codex Path Drop: Add to Codex**
 - **Codex Path Drop: Send Path to Terminal**
 - **Codex Path Drop: Copy Path**
+
+The Explorer context menu shows **Add to Codex** as the primary entry. It sends the image path to the active terminal Codex CLI session without auto-submitting.
 
 ## Settings
 
