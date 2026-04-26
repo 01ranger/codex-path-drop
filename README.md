@@ -1,21 +1,58 @@
 # Codex Path Drop
 
-Codex Path Drop adds a VS Code Explorer side view for sending local image paths to the active terminal. It is intended for Codex CLI workflows where you want the path text inserted into the current prompt instead of uploading an image attachment.
+[简体中文](README.zh-CN.md)
+
+Codex Path Drop is a VS Code extension for sending local image file paths to the active Codex CLI terminal session.
+
+It is built for workflows where you want Codex to see a path such as:
+
+```text
+/Users/hanliang/Desktop/pic-clean/input/foo.png
+```
+
+instead of receiving the image as an uploaded attachment.
+
+## Features
+
+- Adds a **Codex Path Drop** view in the Explorer sidebar.
+- Lets you drag local image files from VS Code Explorer into the drop view.
+- Adds an Explorer context menu action: **Add to Codex**.
+- Sends absolute paths to the active terminal by default.
+- Does not press Enter by default, so the Codex CLI prompt is not submitted accidentally.
+- Appends a trailing space by default so you can keep typing instructions.
+- Supports multi-file insertion.
+- Supports copying formatted paths to the clipboard.
+- Uses a smart terminal insertion mode to avoid Codex CLI converting pasted image paths into `[Image #]` attachments.
+
+## Install From Source
+
+```bash
+git clone https://github.com/hanliang/codex-path-drop.git
+cd codex-path-drop
+npm ci
+npm run package:vsix
+code --install-extension codex-path-drop-0.0.7.vsix --force
+```
+
+If the `code` command is not available on macOS, run **Shell Command: Install 'code' command in PATH** from the VS Code command palette.
 
 ## Usage
 
-1. Open a VS Code terminal and run Codex CLI.
-2. In Explorer, open the **Codex Path Drop** view.
-3. Drag one or more image files into **Drop file here to send path to terminal**.
-4. The extension sends formatted path text to the active terminal without pressing Enter by default.
+1. Open a VS Code terminal and start Codex CLI.
+2. Open Explorer.
+3. Use either workflow:
+   - Drag one or more image files into **Codex Path Drop**.
+   - Right-click an image file and choose **Add to Codex**.
+4. The image path is inserted into the current active terminal without submitting the message.
 
-Explorer fallback commands are available on supported image files:
+## Commands
 
-- **Codex Path Drop: Add to Codex**
-- **Codex Path Drop: Send Path to Terminal**
-- **Codex Path Drop: Copy Path**
-
-The Explorer context menu shows **Add to Codex** as the primary entry. It sends the image path to the active terminal Codex CLI session without auto-submitting.
+| Command | Description |
+| --- | --- |
+| `Codex Path Drop: Add to Codex` | Insert selected image paths into the active Codex CLI terminal. |
+| `Codex Path Drop: Send Path to Terminal` | Same terminal insertion behavior with a more generic command name. |
+| `Codex Path Drop: Copy Path` | Copy selected image paths using the configured path format. |
+| `Codex Path Drop: Copy Last Dropped Paths` | Copy the most recent paths handled by the drop view. |
 
 ## Settings
 
@@ -31,14 +68,68 @@ The Explorer context menu shows **Add to Codex** as the primary entry. It sends 
 }
 ```
 
-`pathMode` can be `absolute` or `relative`.
+| Setting | Values | Default | Description |
+| --- | --- | --- | --- |
+| `codexPathDrop.pathMode` | `absolute`, `relative` | `absolute` | Controls whether inserted paths are absolute or workspace-relative. |
+| `codexPathDrop.wrapStyle` | `none`, `quotes`, `backticks`, `shellEscape` | `none` | Controls how each path is wrapped. |
+| `codexPathDrop.append` | `none`, `space`, `newline` | `space` | Controls what is appended after the inserted path payload. |
+| `codexPathDrop.autoSubmit` | `true`, `false` | `false` | Sends Enter after insertion when enabled. Keep this disabled for Codex CLI chat prompts. |
+| `codexPathDrop.terminalInputMode` | `smart`, `typewriter`, `sendText` | `smart` | Controls how text is inserted into the terminal. |
+| `codexPathDrop.smartDelayMs` | number | `90` | Delay before smart mode removes its temporary invalid path suffix. |
+| `codexPathDrop.typeDelayMs` | number | `4` | Delay between characters in typewriter mode. |
 
-`wrapStyle` can be `none`, `quotes`, `backticks`, or `shellEscape`.
+## Why Smart Mode Exists
 
-`append` can be `none`, `space`, or `newline`.
+Codex CLI can treat a fast-pasted local image path as an image attachment. Smart mode avoids that by briefly inserting a trailing slash after each image path, then removing it with Backspace.
 
-Keep `autoSubmit` disabled when inserting paths into Codex CLI chat input.
+Codex CLI sees the temporary invalid path during paste detection:
 
-`terminalInputMode` defaults to `smart`. Smart mode briefly inserts a trailing slash after each image path, then removes it with Backspace. Codex CLI's paste detector sees the temporary invalid path, while the final prompt shows the normal path text.
+```text
+/path/to/image.png/
+```
 
-Use `typewriter` as a slower fallback if your Codex CLI build still detects image paths as attachments. Use `sendText` for VS Code's raw terminal send behavior.
+The final prompt still contains the normal path:
+
+```text
+/path/to/image.png
+```
+
+If your Codex CLI build still converts paths into `[Image #]`, increase `codexPathDrop.smartDelayMs`. If you prefer the older slower behavior, set `codexPathDrop.terminalInputMode` to `typewriter`.
+
+## Limitations
+
+- The extension targets Codex CLI running in a VS Code terminal. It does not modify the official Codex webview or desktop app drag behavior.
+- Dropping files directly into Codex's own UI can still create image attachments.
+- The extension can only send text to the current active VS Code terminal. If no terminal is active, it prompts you to create one.
+
+## Development
+
+```bash
+npm ci
+npm run check
+npm run compile
+```
+
+Run the extension in VS Code:
+
+1. Open this repository in VS Code.
+2. Press `F5`.
+3. In the Extension Development Host window, open a terminal and test the Explorer context menu or drop view.
+
+Package a local VSIX:
+
+```bash
+npm run package:vsix
+```
+
+## Publishing
+
+See [docs/PUBLISHING.md](docs/PUBLISHING.md) for GitHub release and VS Code Marketplace preparation steps.
+
+## Privacy
+
+This extension does not upload images and does not send file contents anywhere. It formats local file paths and writes those path strings to the active VS Code terminal or clipboard.
+
+## License
+
+MIT

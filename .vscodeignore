@@ -1,6 +1,13 @@
 .vscode/**
+.github/**
+docs/**
 src/**
 node_modules/**
 tsconfig.json
 .gitignore
 **/*.map
+CONTRIBUTING.md
+CONTRIBUTING.zh-CN.md
+SECURITY.md
+SECURITY.zh-CN.md
+README.zh-CN.md
