@@ -2,6 +2,18 @@
 
 All notable changes to Codex Path Drop are documented here.
 
+## 0.0.11
+
+- Fixed multi-select **Add to Codex** insertion so newline-separated paths use soft line breaks instead of being sent as separate Enter submissions.
+
+## 0.0.9
+
+- Removed the Explorer sidebar **Codex Path Drop** drop view.
+- Made **Add to Codex** the primary path insertion flow from Explorer and supported editor context menus.
+- Expanded **Add to Codex** from image files to any local file or folder.
+- Added Explorer multi-select insertion with one raw absolute path per line.
+- Fixed **Add to Codex** to insert into the active terminal without auto-submit and without checking whether Codex is running.
+
 ## 0.0.8
 
 - Added a project icon for GitHub and VS Code Marketplace.
@@ -29,6 +41,18 @@ All notable changes to Codex Path Drop are documented here.
 - Added configurable path formatting.
 
 ## 中文变更记录
+
+### 0.0.11
+
+- 修复多选 **Add to Codex** 插入行为：多行路径会使用软换行，不再被逐个换行发送成 Enter 提交。
+
+### 0.0.9
+
+- 移除 Explorer 侧边栏中的 **Codex Path Drop** 拖拽视图。
+- 将 **Add to Codex** 作为 Explorer 和受支持编辑器右键菜单中的主要路径插入流程。
+- 将 **Add to Codex** 从图片文件扩展为任意本地文件或文件夹。
+- 支持 Explorer 多选后按每行一个原始绝对路径插入。
+- 固定 **Add to Codex** 行为：插入到 active terminal、不自动提交，也不校验 terminal 是否正在运行 Codex。
 
 ### 0.0.8
 

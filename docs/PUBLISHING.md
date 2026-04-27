@@ -38,13 +38,13 @@ npm run package:vsix
 Install it locally:
 
 ```bash
-code --install-extension codex-path-drop-0.0.8.vsix --force
+code --install-extension codex-path-drop-0.0.11.vsix --force
 ```
 
 Reload VS Code and test:
 
 - Explorer context menu: **Add to Codex**
-- Explorer sidebar: **Codex Path Drop**
+- Editor context menu: **Add to Codex** where VS Code exposes the local file resource
 - Clipboard fallback: **Copy Path**
 
 ## 4. Create a GitHub Release
@@ -54,7 +54,7 @@ Reload VS Code and test:
 3. Create a tag:
 
 ```bash
-git tag v0.0.8
+git tag v0.0.11
 git push origin main --tags
 ```
 
@@ -78,4 +78,4 @@ npx vsce publish
 - `CHANGELOG.md` includes the release.
 - `npm run validate` passes.
 - The generated VSIX installs in a clean VS Code window.
-- Dragging and right-clicking image files inserts paths, not `[Image #]`.
+- Right-clicking local files and folders inserts raw absolute paths, not `[Image #]`.

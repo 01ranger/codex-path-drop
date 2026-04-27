@@ -38,13 +38,13 @@ npm run package:vsix
 本地安装测试：
 
 ```bash
-code --install-extension codex-path-drop-0.0.8.vsix --force
+code --install-extension codex-path-drop-0.0.11.vsix --force
 ```
 
 Reload VS Code 后测试：
 
 - Explorer 右键菜单：**Add to Codex**
-- Explorer 侧边栏：**Codex Path Drop**
+- 编辑器右键菜单：在 VS Code 暴露本地文件资源的位置显示 **Add to Codex**
 - 剪贴板备用操作：**Copy Path**
 
 ## 4. 创建 GitHub Release
@@ -54,7 +54,7 @@ Reload VS Code 后测试：
 3. 创建 tag：
 
 ```bash
-git tag v0.0.8
+git tag v0.0.11
 git push origin main --tags
 ```
 
@@ -78,4 +78,4 @@ npx vsce publish
 - `CHANGELOG.md` 包含本次版本。
 - `npm run validate` 通过。
 - 生成的 VSIX 能在干净 VS Code 窗口安装。
-- 拖拽和右键图片文件插入的是路径，而不是 `[Image #]`。
+- 右键本地文件和文件夹插入的是原始绝对路径，而不是 `[Image #]`。
