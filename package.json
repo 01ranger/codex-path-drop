@@ -55,7 +55,7 @@
     "ci": "npm run validate && npm run package:vsix"
   },
   "devDependencies": {
-    "@types/node": "^20.12.12",
+    "@types/node": "^25.9.2",
     "@types/vscode": "^1.90.0",
     "@vscode/vsce": "^2.25.0",
     "typescript": "^5.4.5"
